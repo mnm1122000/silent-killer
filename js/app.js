@@ -1,6 +1,6 @@
 // SILENT KILLER — app: screens, host loop, client flow, sound & effects per phase.
 import { Game, ROLE, MODES, MIN_PLAYERS, MAX_PLAYERS, roleCounts, maxKillers, CURSE_LIMIT } from './engine.js?v=7';
-import * as net from './net.js?v=10';
+import * as net from './net.js?v=11';
 import { sfx, vibrate, canVibrate } from './sfx.js?v=7';
 import { fx } from './fx.js?v=7';
 import { afterlife } from './afterlife.js?v=7';
@@ -136,6 +136,7 @@ function publishAvatar(id, img) {
   if (App.bus && img) App.bus.publish('av/' + id, { img }, { retain: true });
 }
 function onAvatar(data, id) {
+  if (data && data.img === App.avatars[id]) return; // same photo again (another broker / reconnect): nothing to redraw
   if (data && typeof data.img === 'string' && data.img.startsWith('data:image/') && data.img.length < 60000) {
     App.avatars[id] = data.img;
     paintAvatars();
