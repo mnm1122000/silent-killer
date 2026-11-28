@@ -1,6 +1,6 @@
 // SILENT KILLER — app: screens, host loop, client flow, sound & effects per phase.
 import { Game, ROLE, MODES, MIN_PLAYERS, MAX_PLAYERS, roleCounts, maxKillers, CURSE_LIMIT } from './engine.js?v=7';
-import * as net from './net.js?v=9';
+import * as net from './net.js?v=10';
 import { sfx, vibrate, canVibrate } from './sfx.js?v=7';
 import { fx } from './fx.js?v=7';
 import { afterlife } from './afterlife.js?v=7';
