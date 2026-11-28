@@ -1,6 +1,6 @@
 // SILENT KILLER — app: screens, host loop, client flow, sound & effects per phase.
 import { Game, ROLE, MODES, MIN_PLAYERS, MAX_PLAYERS, roleCounts, maxKillers, CURSE_LIMIT } from './engine.js?v=7';
-import * as net from './net.js?v=8';
+import * as net from './net.js?v=9';
 import { sfx, vibrate, canVibrate } from './sfx.js?v=7';
 import { fx } from './fx.js?v=7';
 import { afterlife } from './afterlife.js?v=7';
@@ -186,7 +186,7 @@ async function hostCreate() {
   App.hostKeys = await net.genKeys();
   App.game = Game.create(App.code, { id: App.me, name: App.profile.name }, { minPlayers: DEV ? 3 : MIN_PLAYERS });
   App.bus = new net.Bus(App.code);
-  await App.bus.connectAny(0);
+  await App.bus.connectAll(0);
   await hostWire();
 }
 
@@ -195,7 +195,7 @@ async function hostResume(saved) {
   App.code = saved.code; App.me = saved.me; App.hostKeys = saved.hostKeys; App.pubs = saved.pubs || {};
   App.game = new Game(saved.state);
   App.bus = new net.Bus(App.code);
-  try { await App.bus.connectTo(saved.broker ?? 0); } catch (_) { await App.bus.connectAny(0); }
+  await App.bus.connectAll(saved.broker ?? 0);
   await hostWire();
 }
 
